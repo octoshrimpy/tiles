@@ -5,12 +5,14 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tiles</title>
+    <link rel="icon" type="image/png" href="../icon.png" />
 
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.css"
     />
     <link rel="stylesheet" href="./game.css" />
+    <link rel="stylesheet" href="../cove.css" />
   </head>
   <body>
     <!-- start settings toggles -->
@@ -22,18 +24,6 @@
     <!-- end settings toggles -->
     <div class="body_wrap is-silver">
       
-      <div class="gameover_screen">
-        <div class="gameover_content is-silver">
-          <div class="final_score">
-            <div class="points"></div>
-          </div>
-          <div class="restart">
-            <a href="../game" class="button">
-              <span>restart</span></a>
-          </div>
-        </div>
-      </div>
-
       <div class="settings_wrap is-silver">
         <label for="settings_btn" class="settings_btn">
           <div class="icon gear">
@@ -90,7 +80,7 @@
             <div class="points"></div>
           </div>
           <div class="restart">
-            <a href="../game" class="button">
+            <a href="./" class="button">
               <span>restart</span></a>
           </div>
         </div>
@@ -101,7 +91,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jquery-ui-touch-punch@0.2.3/jquery.ui.touch-punch.min.js"></script>
-    <script src="./logic.js"></script>
+    <script src="../game.js"></script>
     
   </body>
 </html>

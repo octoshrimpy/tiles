@@ -1,31 +1,24 @@
-# tiles
-simple tiles game created in 24hr
+# Zen32
 
-# Todo
-- [ ] add rewards purchaseable with points
-  - [ ] gamemode: request: game requests a certain tile, gotta merge it and drop it into the "turn in" bit (new UI)
-  - [ ] gamemode: timed. new tiles go away after x second and dont get refilled. if source tiles all go away, you lose. playing a tile into a droppable:not(self) refills source
-  - [ ] gamemode: endless. always make sure the spawning tile can do a match
-  - [ ] gamemode: batched. do not refill source until al source tiles have been used
-  - [ ] add disco ball if fast enough streaks, add screen shake on successful merge, add screen sparks/fetti on successful merge, scale with streak   
-  - [?] green dropzones be random different colors every time
+A small number-merging game originally created in 24 hours. It has Classic, Zen, and 3×4 modes and works as an installable, offline-capable PWA. Zen guarantees that replacement tiles can merge with the current board; the other modes retain natural game-over states.
 
-- [ ] check cookies? localstorage? for settings
-- [ ] quicklink to make new issue in-game
-- [ ] quicklink to repository in-game
-- [ ] allow 1 2 3 + mouse hover for input (no click)
-- [>] convert partices to tsparticles
-- [!] replace jqueryUI draggables with draggable.js (by shopify)
+## Run locally
 
-- [x] make tile content non-selectable with cursor
-- [x] limit number on card if 16k or greater
-- [x] setting - hide hints
-- [x] comma-separated points score
-- [x] setting - dark mode
-- [x] settings panel (use #target for opening sidebar or something)
-- [x] confetti
-- [x] scale confetti to card content
-- [x] touch UI
-- [x] desktop friendly
-- [-] analytics
-- [-] landscape mode
+Serve the directory over HTTP, then open the printed URL:
+
+```sh
+python3 -m http.server
+```
+
+## Controls
+
+Place a source tile into an empty board cell. If it touches an equal tile above, below, left, or right, that neighbor collapses into the placed tile; the new value keeps merging while another equal neighbor exists. Board tiles stay fixed, so placement creates the puzzle.
+
+Double-click or double-tap a source tile to place it in an empty cell beside a match when possible, otherwise in the first empty cell. It shakes when no cell is available.
+
+## Where to go next
+
+1. Replace jQuery UI and Touch Punch with native Pointer Events. Dragging is the game's main technical risk and its only runtime dependency.
+2. Persist preferences and the current run in local storage.
+
+After the core loop is solid, the request, timed, and batched modes are good variations. Rewards, streak effects, keyboard controls, and extra links can stay in the backlog until then.

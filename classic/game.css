@@ -1055,6 +1055,18 @@ input#settings_darkmode:checked ~ input#settings_hints:checked ~ .body_wrap .gam
   cursor: grabbing;
 }
 
+@keyframes pickupShake {
+  25%, 75% {
+    transform: translateX(-0.35rem);
+  }
+  50% {
+    transform: translateX(0.35rem);
+  }
+}
+.pickup-shake {
+  animation: pickupShake 0.25s ease;
+}
+
 .score {
   display: flex;
   margin: 0.5rem 1rem 0;
@@ -1087,6 +1099,7 @@ input#settings_darkmode:checked ~ input#settings_hints:checked ~ .body_wrap .gam
   margin: 1rem;
   flex-grow: 1;
   box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.1);
+  cursor: default;
 }
 
 .droppable-highlight {
@@ -1755,41 +1768,6 @@ li.ui-draggable-dragging {
 
 
 */
-.gameover_screen {
-  position: absolute;
-  z-index: 999;
-  background: rgba(0, 0, 0, 0.5);
-  width: 100%;
-  height: 100%;
-  top: 0;
-  left: 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  display: none;
-}
-.gameover_screen.show {
-  display: flex;
-}
-.gameover_screen .final_score {
-  padding: 2rem;
-  border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  background: inherit;
-}
-.gameover_screen .final_score .points:after {
-  content: "pts";
-  display: inline;
-}
-.gameover_screen .restart {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .restart_wrap {
   transition: all 0.15s ease-in-out;
   overflow: visible;
@@ -1805,4 +1783,4 @@ li.ui-draggable-dragging {
   opacity: 1;
   margin: 2rem;
   top: 0rem;
-}/*# sourceMappingURL=game.css.map */
+}

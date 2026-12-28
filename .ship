@@ -1,0 +1,3 @@
+name: games/zen32
+exclude: AppImages
+exclude: tests
